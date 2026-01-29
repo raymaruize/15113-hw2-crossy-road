@@ -1,14 +1,65 @@
-Strategy: I focused on getting a playable Crossy Road clone with movement, obstacles, scoring, and polishing visuals; I cut the river and kept trains/roads to avoid game‑ending bugs. I used ChatGPT (Codex CLI) and pygame.
-AI tools used: OpenAI ChatGPT (Codex CLI).
+I focused on letting AI to do it for me all I want to use AI to plan it together with me and then I was hoping to reach for some 3-D effects. I also wanted to make the skins look different but in the end it did not happen as I was expecting it. I use ChatGPT and pygame. I use the GPT 5.2 CodeX together with VS Code.
 
-Prompts used:
-- “Create a Python program using the pygame library to set up a basic game window for a Crossy Road‑style game. The window should be 800×600 pixels. Initialize Pygame, set up the main game loop that runs at 60 frames per second, and handle quitting the game when the window is closed. The code should include a main() function and a guard (if __name__ == '__main__':) to run it.”
-- “Extend the Pygame template to add a Player class representing the character. The player should be drawn as a small square or use a simple placeholder image. Allow the player to move up, down, left, and right with arrow keys. Constrain movement so the player cannot move off the screen. Instantiate the player and update its position each frame.”
-- “Add an Obstacle class to the game representing cars. Each obstacle should have a rectangle, speed, and direction (moving from left to right or right to left). Spawn obstacles at random intervals on several horizontal lanes of the screen, each with its own speed. In each frame, move the obstacles horizontally and wrap them to the opposite side when they leave the screen. Draw the obstacles as colored rectangles for now. Ensure that obstacles are stored in a list and updated/drawn every frame.”
-- “Incorporate collision detection between the player and obstacles. If the player’s rectangle collides with any obstacle’s rectangle, switch the game state to a game_over state. Implement a simple scoring mechanism that increases by 1 each time the player successfully moves upward into a new lane (i.e., crosses the boundary between two lanes). Display the score in the top‑left corner using pygame.font. When in the game_over state, display a ‘Game Over’ message and the final score. Allow the player to restart by pressing the spacebar.”
-- “Expand the game to include multiple obstacle types and lane behaviors. Add a Train class that moves faster and occupies a larger area (longer rectangle) than cars. Add separate lanes for trains with fewer spawns but higher speed.”
-- “Modify the game to implement vertical scrolling. When the player moves upward past a certain point on the screen, move the lanes downward instead of moving the player, giving the effect of the world scrolling. As the score increases, gradually increase the speed of obstacles and decrease the spacing between spawns to make the game more challenging.”
-- “Replace the placeholder rectangles with actual images for the player and obstacles… Add basic animations… sound effects… start menu… pause feature.”
-- “Fix collisions/score issues and add clear lane/starting line visuals.”
-- “Remove the river.”
-- “Improve graphics and road planning; make lanes symmetric and preloaded ahead.”
+1) “Create a Python program using the pygame library to set up a basic game window for a Crossy Road‑style game.  The window should be 800×600 pixels.  Initialize Pygame, set up the main game loop that runs at 60 frames per second, and handle quitting the game when the window is closed.  The code should include a main() function and a guard (if __name__ == '__main__':) to run it.”
+
+2) “Extend the Pygame template to add a Player class representing the character.  The player should be drawn as a small square or use a simple placeholder image.  Allow the player to move up, down, left, and right with arrow keys.  Constrain movement so the player cannot move off the screen.  Instantiate the player and update its position each frame.”
+
+3) “Add an Obstacle class to the game representing cars.  Each obstacle should have a rectangle, speed, and direction (moving from left to right or right to left).  Spawn obstacles at random intervals on several horizontal lanes of the screen, each with its own speed.  In each frame, move the obstacles horizontally and wrap them to the opposite side when they leave the screen.  Draw the obstacles as colored rectangles for now.  Ensure that obstacles are stored in a list and updated/drawn every frame.”
+
+4) “Incorporate collision detection between the player and obstacles.  If the player’s rectangle collides with any obstacle’s rectangle, switch the game state to a game_over state.  Implement a simple scoring mechanism that increases by 1 each time the player successfully moves upward into a new lane (i.e., crosses the boundary between two lanes).  Display the score in the top‑left corner using pygame.font.  When in the game_over state, display a ‘Game Over’ message and the final score.  Allow the player to restart by pressing the spacebar.”
+
+5) “Expand the game to include multiple obstacle types and lane behaviors.  Add a Train class that moves faster and occupies a larger area (longer rectangle) than cars.  Add separate lanes for trains with fewer spawns but higher speed.  Optionally add river lanes where the player must ride on moving logs (represented as obstacles that move horizontally).  Ensure each lane type spawns its own obstacles at appropriate intervals.  Adjust scoring so that each lane crossed still counts as one point.”
+
+6) “Modify the game to implement vertical scrolling.  When the player moves upward past a certain point on the screen, move the lanes downward instead of moving the player, giving the effect of the world scrolling.  As the score increases, gradually increase the speed of obstacles and decrease the spacing between spawns to make the game more challenging.”
+
+7) “Replace the placeholder rectangles with actual images for the player and obstacles.  Load sprites (you may create or download simple free assets) from an assets/ folder.  Add basic animations to the player’s movement (e.g., a hop effect) and obstacle movement.  Incorporate sound effects for jumping and collisions using pygame.mixer.  Add a start menu screen with a title and instructions, and allow the player to begin the game by pressing ‘Enter’.  Include a pause feature toggled by the ‘P’ key.”
+
+8) “/opt/homebrew/bin/python3 \"/Users/ruizema/Coding with AI/crossy-road-ai/main.py\" ... ModuleNotFoundError: No module named 'pygame'”
+
+9) “2”
+
+10) “1”
+
+11) “okay, continue
+
+“Incorporate collision detection between the player and obstacles.  If the player’s rectangle collides with any obstacle’s rectangle, switch the game state to a game_over state.  Implement a simple scoring mechanism that increases by 1 each time the player successfully moves upward into a new lane (i.e., crosses the boundary between two lanes).  Display the score in the top‑left corner using pygame.font.  When in the game_over state, display a ‘Game Over’ message and the final score.  Allow the player to restart by pressing the spacebar.””
+
+12) “Expand the game to include multiple obstacle types and lane behaviors.  Add a Train class that moves faster and occupies a larger area (longer rectangle) than cars.  Add separate lanes for trains with fewer spawns but higher speed.  Optionally add river lanes where the player must ride on moving logs (represented as obstacles that move horizontally).  Ensure each lane type spawns its own obstacles at appropriate intervals.  Adjust scoring so that each lane crossed still counts as one point.”
+
+13) “Modify the game to implement vertical scrolling.  When the player moves upward past a certain point on the screen, move the lanes downward instead of moving the player, giving the effect of the world scrolling.  As the score increases, gradually increase the speed of obstacles and decrease the spacing between spawns to make the game more challenging.”
+
+14) “first of all the game is not working. the moment i move it tells me i fail even thought i was touching or not touching the items.
+
+“Extend the game to use a pseudo‑3D or 3D perspective for the supermarket.  Use the Ursina game engine instead of Pygame.  Load low‑poly supermarket models—shelves, shopping carts, checkout counters, produce sections—into a 3D scene.  Structure the environment as a series of aisles with items on either side.  Represent the player as a simple 3D character model.  Import free models such as the ‘Mini Market’ pack from Kenney (a CC0‑licensed mini‑market asset set with 20 3D files including shop and supermarket items ) or the ‘Voxel Supermarket Asset Pack’ on Sketchfab (includes shelves, cashier area, baskets, produce section and refrigerators , licensed under Creative Commons Attribution ).  Incorporate a low‑poly shopping cart model for obstacles—for example, the ‘Low Poly Shopping Cart’ by MauricioPB on Sketchfab (Creative Commons Attribution) .  Create Entity subclasses for ShoppingCart and Shopper with movement scripts to move them left or right down the aisles.  Implement collision detection using Ursina’s built‑in collision system to detect when the player hits a cart or shopper.  Set up a third‑person or isometric camera that follows the player and gives depth to the aisles.  Keep the existing scoring and game‑over logic, adapting it to the 3D context.””
+
+15) “how do i try the activate && python main.py? can i just run it? is the code in the main.py updated to it?”
+
+16) “can i just run here? by clicking the run button?”
+
+17) “this doesnt feel right”
+
+18) “it still has the same issue. I cannot even score”
+
+19) “so to scroe i should not be touching the obstcles right? i was not touching them but still it is not working for me. I need you to examine it really carefully, and change the background picture to mark out what is the starting point, mark a line out to show that i am crossing the actual road now and see if the issue still happen”
+
+20) “only move up”
+
+21) “this time when i just enter the game, it failed”
+
+22) “i know what it is. The river. Let's remove the river.”
+
+23) “Now it just crashed after i try to make a move, horizontal or vertical it will all crash . try to fix it”
+
+24) “this is good, i need to make changes to the graphics. look at the online crossy road pictures and update my graphics. also the road should load before i get there”
+
+25) “first of all, load the road, especially ones ahead of time. I have crossed them then they load, that is bad. Also use railway train, and bus and personal cars instead of color blocks. make it feels more 3D, find assets from online to use. then the road planning is bad, the road should be symmetric, so 2 lanes the cars go left then 2 lanes the car should go right. Then for railways it should not be directly next to the road”
+
+26) “1 ok 2 CC-BY is fine 3 3D feel, no need to be true 3D.
+
+now the starting point should be grass. then the cars should be less and leave enough space for the chicken to cross. Now they even stack together. Make sure the cars are less, but the speed of the cars can vary”
+
+27) “revert to the old roads, do not use the newly loaded resources”
+
+28) “generate the prompt history txt and tell me what to do for the repo. https://github.com/raymaruize/15113-hw2-crossy-road i have created this. how do i run the git thing in the project folder?”
+
+29) “i need you to extract all the info i sent to you in this chat and give me a new "prompt history txt". i dont want you to summarize what i said”
