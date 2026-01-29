@@ -1,0 +1,11 @@
+Asset credits:
+
+Kenney "Pixel Vehicle Pack" (CC0 1.0 Universal) - cars and buses.
+Source: https://opengameart.org/content/pixel-vehicle-pack
+
+Kenney "Racing Pack" (CC0 1.0 Universal) - grass and road tiles.
+Source: https://opengameart.org/content/racing-pack
+
+"Train" (CC-BY 3.0) - train sprites and track tiles.
+Source: https://opengameart.org/content/train
+Attribution: opengameart.org user of "Train" pack (see source page).
